@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CateringHub | SITHKOP014 USA Assignment Tool</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17211b;--muted:#657269;--brand:#1e6b4d;--brand2:#d9efe4;--line:#dce4df;--warn:#a85c00;--bad:#a12b2b;--shadow:0 10px 30px rgba(22,42,31,.08)}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{background:#123d2d;color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:24px;font-weight:800}.logo span{color:#8ee0b8}.sub{opacity:.75;font-size:13px;margin:5px 0 22px}
+.event-btn{width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:14px;padding:14px;text-align:left;margin:0 0 10px}
+.event-btn.active{background:#fff;color:#123d2d}.event-btn b{display:block;margin-bottom:4px}.event-btn small{opacity:.75}
+.side-note{font-size:12px;line-height:1.5;opacity:.72;margin-top:22px}
+main{padding:26px;max-width:1350px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
+h1{margin:0;font-size:30px;line-height:1.1} .eyebrow{color:var(--brand);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:750;background:#e8eee9;color:#1c3024}
+.btn.primary{background:var(--brand);color:#fff}.btn.outline{background:#fff;border:1px solid var(--line)}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.metric strong{font-size:22px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow:auto}
+.tab{border:0;background:transparent;padding:12px 14px;font-weight:750;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:var(--brand);border-color:var(--brand)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2,.card h3{margin:0 0 14px}.card h2{font-size:20px}.card h3{font-size:16px}
+.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:800;color:#435148;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cfd9d3;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink)}
+.field textarea{min-height:88px;resize:vertical}.fields-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cost-table{width:100%;border-collapse:collapse}.cost-table th,.cost-table td{border-bottom:1px solid var(--line);padding:10px;text-align:left}.cost-table th:last-child,.cost-table td:last-child{text-align:right}
+.cost-table input{max-width:120px;border:1px solid #cfd9d3;border-radius:8px;padding:7px}
+.total-row{font-weight:850;background:#f5faf7}.budget-ok{color:var(--brand)}.budget-over{color:var(--bad)}
+.tag{display:inline-block;background:var(--brand2);color:#16563e;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;margin:3px}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfb}.check input{margin-top:3px}
+.timeline{border-left:3px solid #b9d9c7;margin-left:7px;padding-left:18px}.time-item{position:relative;margin:0 0 16px}.time-item:before{content:"";position:absolute;left:-25px;top:5px;width:11px;height:11px;background:var(--brand);border-radius:50%}.time-item b{display:block;font-size:13px;color:var(--brand);margin-bottom:3px}.time-item p{margin:0;color:#435148}
+.notice{border-left:4px solid #e58a14;background:#fff7e9;padding:13px 14px;border-radius:10px;margin-bottom:13px}
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}.report h2{border-bottom:2px solid var(--brand);padding-bottom:8px}.report h3{margin-top:22px;color:var(--brand)}.report table{width:100%;border-collapse:collapse}.report td,.report th{border:1px solid #dfe5e1;padding:8px;vertical-align:top}.report ul{margin-top:6px}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.summary-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.fields-3{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.topbar{flex-direction:column}.actions{justify-content:flex-start}}
+@media print{aside,.topbar .actions,.tabs,.summary-grid,.footer,.no-print{display:none!important}.app{display:block}.panel{display:none!important}#summaryPanel{display:block!important}main{padding:0;max-width:none}.report{border:0;padding:0;box-shadow:none}body{background:#fff;font-size:11pt}.report h2{page-break-before:always}.report h2:first-child{page-break-before:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">Catering<span>Hub</span></div>
+  <div class="sub">SITHKOP014 USA Assignment Tool</div>
+  <div id="eventNav"></div>
+  <div class="side-note">Your edits are stored automatically in this browser. Use <b>Print / Save PDF</b> to submit a clean report.</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Unit Skills Assessment</div>
+      <h1 id="pageTitle">Event Proposal</h1>
+    </div>
+    <div class="actions">
+      <button class="btn outline" onclick="resetCurrent()">Reset Event</button>
+      <button class="btn outline" onclick="downloadData()">Download JSON</button>
+      <button class="btn primary" onclick="showSummary();window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <section class="summary-grid">
+    <div class="metric"><span>Guests</span><strong id="mGuests">0</strong></div>
+    <div class="metric"><span>Budget</span><strong id="mBudget">$0</strong></div>
+    <div class="metric"><span>Estimated Total</span><strong id="mTotal">$0</strong></div>
+    <div class="metric"><span>Budget Balance</span><strong id="mBalance">$0</strong></div>
+  </section>
+
+  <nav class="tabs no-print">
+    <button class="tab active" data-panel="proposalPanel">1. Catering Proposal</button>
+    <button class="tab" data-panel="operationsPanel">2. Operational Plan</button>
+    <button class="tab" data-panel="riskPanel">3. Timeline & Risks</button>
+    <button class="tab" data-panel="summaryPanel" onclick="renderReport()">4. Submission Report</button>
+  </nav>
+
+  <section id="proposalPanel" class="panel active">
+    <div class="card">
+      <h2>Event Details</h2>
+      <div class="grid">
+        <div class="field"><label>Event name</label><input data-key="name"></div>
+        <div class="field"><label>Client</label><input data-key="client"></div>
+        <div class="field"><label>Date</label><input type="date" data-key="date"></div>
+        <div class="fields-3">
+          <div class="field"><label>Start</label><input type="time" data-key="start"></div>
+          <div class="field"><label>End</label><input type="time" data-key="end"></div>
+          <div class="field"><label>Guests</label><input type="number" min="1" data-key="guests"></div>
+        </div>
+        <div class="field"><label>Venue</label><input data-key="venue"></div>
+        <div class="field"><label>Budget (AUD)</label><input type="number" min="0" data-key="budget"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Client Requirements</h2>
+        <div class="field"><label>Purpose and event description</label><textarea data-key="purpose"></textarea></div>
+        <div class="field"><label>Preferred cuisine</label><input data-key="cuisine"></div>
+        <div class="field"><label>Dietary requirements</label><textarea data-key="dietary"></textarea></div>
+        <div class="field"><label>Menu proposal</label><textarea data-key="menu"></textarea></div>
+        <div class="field"><label>Beverage proposal</label><textarea data-key="beverages"></textarea></div>
+        <div class="field"><label>Service style and ancillary services</label><textarea data-key="service"></textarea></div>
+        <div class="field"><label>Theme and creative elements</label><textarea data-key="theme"></textarea></div>
+      </div>
+
+      <div class="card">
+        <h2>Pricing Breakdown</h2>
+        <table class="cost-table">
+          <tr><th>Item</th><th>Rate / cost</th><th>Total</th></tr>
+          <tr><td>Food per guest</td><td>$ <input type="number" min="0" step="0.01" data-key="food_pp"></td><td id="foodTotal"></td></tr>
+          <tr><td>Beverage per guest</td><td>$ <input type="number" min="0" step="0.01" data-key="bev_pp"></td><td id="bevTotal"></td></tr>
+          <tr><td>Staffing</td><td colspan="2">$ <input type="number" min="0" step="0.01" data-key="staff"></td></tr>
+          <tr><td>Equipment / rentals</td><td colspan="2">$ <input type="number" min="0" step="0.01" data-key="equipment"></td></tr>
+          <tr><td>Add-ons / entertainment</td><td colspan="2">$ <input type="number" min="0" step="0.01" data-key="addons"></td></tr>
+          <tr><td>Service fee / contingency</td><td colspan="2">$ <input type="number" min="0" step="0.01" data-key="service_fee"></td></tr>
+          <tr class="total-row"><td colspan="2">Estimated total</td><td id="costTotal"></td></tr>
+          <tr class="total-row"><td colspan="2">Budget balance</td><td id="costBalance"></td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted)">Prices are editable. Clearly state whether GST and gratuities are included in the final client version.</p>
+        <div class="field"><label>Pricing notes</label><textarea data-key="pricing_notes" placeholder="Example: Prices include GST. Final invoice depends on confirmed guest count and supplier variations."></textarea></div>
+        <div class="field"><label>Client approval status</label>
+          <select data-key="approval">
+            <option>Pending client approval</option>
+            <option>Approved to proceed</option>
+            <option>Changes requested</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="operationsPanel" class="panel">
+    <div class="card">
+      <h2>Operational Plan</h2>
+      <div class="grid">
+        <div class="field"><label>Introduction and scope</label><textarea data-key="op_intro"></textarea></div>
+        <div class="field"><label>Staffing plan</label><textarea data-key="staff_plan"></textarea></div>
+        <div class="field"><label>Production kitchen responsibilities</label><textarea data-key="production"></textarea></div>
+        <div class="field"><label>Venue/service kitchen responsibilities</label><textarea data-key="venue_kitchen"></textarea></div>
+        <div class="field"><label>Purchasing and suppliers</label><textarea data-key="purchasing"></textarea></div>
+        <div class="field"><label>Transport, loading and venue access</label><textarea data-key="transport"></textarea></div>
+        <div class="field"><label>Food and beverage storage</label><textarea data-key="storage"></textarea></div>
+        <div class="field"><label>Waste and environmental management</label><textarea data-key="waste"></textarea></div>
+        <div class="field"><label>Security and RSA arrangements</label><textarea data-key="security"></textarea></div>
+        <div class="field"><label>Communication and monitoring</label><textarea data-key="monitoring"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Assessment Requirements Checklist</h3>
+      <div class="checklist" id="opChecklist"></div>
+    </div>
+  </section>
+
+  <section id="riskPanel" class="panel">
+    <div class="grid">
+      <div class="card">
+        <h2>Event Timeline</h2>
+        <div id="timeline" class="timeline"></div>
+        <button class="btn outline no-print" onclick="addTimeline()">+ Add timeline item</button>
+      </div>
+      <div>
+        <div class="card">
+          <h2>Risk Controls</h2>
+          <div class="field"><label>Food safety</label><textarea data-key="risk_food"></textarea></div>
+          <div class="field"><label>Equipment failure / power loss</label><textarea data-key="risk_equipment"></textarea></div>
+          <div class="field"><label>Weather / transport / supplier delay</label><textarea data-key="risk_supply"></textarea></div>
+          <div class="field"><label>Allergens and customer preferences</label><textarea data-key="risk_allergen"></textarea></div>
+        </div>
+        <div class="card">
+          <div class="notice"><b>Scenario adjustment:</b> The kitchen hand did not attend and no replacement was available.</div>
+          <div class="field"><label>Revised staffing response</label><textarea data-key="staff_shortage"></textarea></div>
+        </div>
+        <div class="card">
+          <h2>Post-event Feedback</h2>
+          <div class="field"><label>Customer feedback method</label><textarea data-key="feedback_client"></textarea></div>
+          <div class="field"><label>Operational staff feedback method</label><textarea data-key="feedback_staff"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="summaryPanel" class="panel">
+    <div id="report" class="report"></div>
+  </section>
+
+  <div class="footer">CateringHub student planning tool · SITHKOP014 Plan catering for events or functions</div>
+</main>
+</div>
+
+<script>
+const defaults = [{"id": 1, "client": "James", "name": "James & Partner Wedding Reception", "date": "2026-06-18", "start": "18:00", "end": "23:00", "venue": "The Grand Hotel, Melbourne", "guests": 100, "budget": 25000, "purpose": "A formal wedding reception celebrating the couple with a full-service dining and beverage experience.", "cuisine": "French-inspired", "dietary": "Vegetarian and vegan options; allergen information confirmed before final production.", "menu": "Canapés, plated entrée, alternate-drop mains, vegan main, plated dessert and wedding cake service.", "beverages": "Beer, wine, two signature cocktails, sparkling water, soft drinks, juice, tea and coffee.", "service": "Plated table service with roaming canapés, staffed bar, setup and cleanup.", "theme": "Modern French romance with soft lighting, seasonal florals and elegant table styling.", "food_pp": 105, "bev_pp": 38, "staff": 3200, "equipment": 2600, "addons": 1500, "service_fee": 1800, "staff_plan": "1 event manager, 1 head chef, 3 chefs, 1 kitchen hand, 1 bar supervisor, 2 bartenders and 8 servers.", "timeline": [["12 weeks before", "Confirm client brief, menu concept, venue access, budget and contract."], ["6 weeks before", "Confirm suppliers, equipment hire, staffing and beverage order."], ["14 days before", "Confirm final guest count, dietary list, floor plan and service schedule."], ["2 days before", "Receive dry goods, prepare sauces, desserts and labelled dietary components."], ["Event day 10:00", "Final production, packing, temperature checks and loading."], ["Event day 15:00", "Venue access, setup, bar setup, equipment test and staff briefing."], ["18:00–23:00", "Deliver canapés, plated courses, speeches, cake and beverage service."], ["23:00–00:30", "Cleanup, stock reconciliation, waste separation and pack-down."], ["Next business day", "Customer and staff feedback; close-out report."]]}, {"id": 2, "client": "Michelle", "name": "Michelle’s Charity Gala", "date": "2026-09-10", "start": "19:00", "end": "23:00", "venue": "Crown Hotel, Melbourne", "guests": 500, "budget": 80000, "purpose": "A large charity fundraising gala designed to provide a premium guest experience while supporting fundraising activities.", "cuisine": "Authentic Italian using organic and sustainable ingredients", "dietary": "Vegetarian and gluten-free options; clear allergen identification and separated preparation.", "menu": "Italian canapés, shared antipasti, plated pasta entrée, alternate-drop mains and plated tiramisu or gluten-free dessert.", "beverages": "Beer, Australian and Italian wine, two signature cocktails, mocktail, mineral water, juice, soft drinks, tea and coffee.", "service": "Formal plated service with pre-function canapés, multiple staffed bars, setup and cleanup.", "theme": "Elegant sustainable Italian gala with reusable décor, seasonal flowers and warm architectural lighting.", "food_pp": 92, "bev_pp": 24, "staff": 10000, "equipment": 5000, "addons": 2000, "service_fee": 3000, "staff_plan": "1 event director, 2 floor managers, 1 executive chef, 10 chefs, 4 kitchen hands, 2 bar supervisors, 10 bartenders and 32 servers.", "timeline": [["16 weeks before", "Confirm gala objectives, fundraising schedule, venue spaces and budget."], ["10 weeks before", "Menu tasting, organic supplier checks, equipment and staffing plan."], ["6 weeks before", "Confirm entertainment, floor plan, security, loading dock and waste contractor."], ["14 days before", "Confirm guest count, dietary register, table plan and event run sheet."], ["3 days before", "Receive dry goods and complete high-volume advance preparation."], ["Event day 08:00", "Production starts; batch sheets, cooling records and allergen controls checked."], ["Event day 14:00", "Staged transport, venue setup, bar setup and equipment testing."], ["19:00–23:00", "Canapés, courses, fundraising program and timed beverage service."], ["23:00–01:30", "Pack-down, waste sorting, stock reconciliation and venue handover."], ["Next business day", "Client debrief, staff feedback, variance review and improvement actions."]]}, {"id": 3, "client": "Anna", "name": "Anna’s Company Holiday Party", "date": "2026-06-15", "start": "18:00", "end": "22:00", "venue": "The Grand Hotel, Melbourne", "guests": 150, "budget": 20000, "purpose": "A company holiday celebration that rewards employees and encourages informal networking.", "cuisine": "Mix of classic and modern cuisine", "dietary": "Vegetarian and gluten-free options; allergen list collected before the event.", "menu": "Roaming canapés, modern buffet mains, vegetarian and gluten-free dishes, dessert station and tea/coffee.", "beverages": "Beer, wine, cocktails, alcohol-free signature mocktail, soft drinks, juice and sparkling water.", "service": "Cocktail arrival followed by supervised buffet service, staffed bar, setup and cleanup.", "theme": "Contemporary festive party with simple floral centrepieces, music and branded welcome signage.", "food_pp": 65, "bev_pp": 20, "staff": 2500, "equipment": 1800, "addons": 900, "service_fee": 900, "staff_plan": "1 event manager, 1 head chef, 3 chefs, 1 kitchen hand, 1 bar supervisor, 3 bartenders and 8 servers.", "timeline": [["10 weeks before", "Confirm company objectives, budget, menu style and entertainment."], ["5 weeks before", "Confirm suppliers, equipment, staff and beverage requirements."], ["10 days before", "Confirm final numbers, dietary list and event run sheet."], ["2 days before", "Prepare desserts, sauces and labelled dietary components."], ["Event day 10:00", "Complete production, pack food and record temperatures."], ["Event day 15:00", "Venue setup, buffet and bar setup, equipment checks."], ["18:00–22:00", "Canapés, buffet, speeches, entertainment and bar service."], ["22:00–23:30", "Cleanup, waste separation, stock count and venue handover."], ["Next business day", "Collect client/staff feedback and complete event review."]]}];
+const storageKey = "cateringhub-usa-v1";
+let data = JSON.parse(localStorage.getItem(storageKey) || "null") || structuredClone(defaults);
+let current = 0;
+
+const checklistItems = [
+"Purpose and scope confirmed with stakeholder",
+"Customer needs and preferences identified",
+"Budget, date, duration, guest numbers and venue recorded",
+"Food, beverage, dietary and menu type planned",
+"Style and timing of service linked to event activities",
+"Equipment, ancillary services and staffing identified",
+"Operational feasibility reviewed",
+"Food safety and risk controls included",
+"Plan communicated to client and supervisor",
+"Client approval obtained",
+"Plan monitored and adjusted during implementation",
+"Customer and staff feedback collected"
+];
+
+function money(n){return new Intl.NumberFormat("en-AU",{style:"currency",currency:"AUD",maximumFractionDigits:2}).format(Number(n)||0)}
+function eventData(){return data[current]}
+function calc(e=eventData()){
+  const food=(+e.guests||0)*(+e.food_pp||0), bev=(+e.guests||0)*(+e.bev_pp||0);
+  const total=food+bev+(+e.staff||0)+(+e.equipment||0)+(+e.addons||0)+(+e.service_fee||0);
+  return {food,bev,total,balance:(+e.budget||0)-total}
+}
+function save(){localStorage.setItem(storageKey,JSON.stringify(data))}
+function seedMissing(e){
+  const common={
+    pricing_notes:"Prices include GST and are subject to final guest numbers, confirmed selections and supplier availability.",
+    approval:"Pending client approval",
+    op_intro:`This operational plan outlines the sequence, resources, responsibilities, food safety controls and service requirements needed to deliver ${e.name}.`,
+    production:"The production kitchen will receive goods, check quality, prepare food to approved recipes, label dietary meals, complete temperature records, pack securely and release items according to the dispatch schedule.",
+    venue_kitchen:"The venue kitchen will receive and check deliveries, maintain temperature control, finish and plate food, coordinate course timing, manage dietary meals and communicate with the event manager and service team.",
+    purchasing:"Approved suppliers will be used. Orders will match the final guest count plus a controlled contingency. Deliveries, prices, quality, substitutions and allergen information will be checked before acceptance.",
+    transport:"Confirm loading dock dimensions, access times, parking, trolley routes and lift availability. Use refrigerated or insulated transport, secure equipment and allow contingency time for traffic and unloading.",
+    storage:"Cold food will be stored at 5°C or below and hot food at 60°C or above. Raw and ready-to-eat products, allergens, beverages and chemicals will be separated, labelled and monitored.",
+    waste:"Separate recycling, organics, general waste and hazardous substances. Minimise single-use items, control portions, return reusable equipment and follow venue waste-disposal procedures.",
+    security:"Restrict kitchen, storage and bar access to authorised staff. Bartenders will follow responsible service of alcohol requirements, verify age where required and report incidents to the event manager/security.",
+    monitoring:"Use a pre-service briefing, run sheet, radio/phone contact, temperature logs and supervisor checks. Record delays, shortages, guest issues and corrective actions.",
+    risk_food:"Use approved suppliers, hand hygiene, cleaning schedules, separation of raw and ready-to-eat food, time/temperature control, labelled dietary meals and documented corrective action.",
+    risk_equipment:"Inspect and test equipment before service. Keep spare small equipment, extension leads where approved, insulated holding units and an agreed venue response for power or major equipment failure.",
+    risk_supply:"Confirm suppliers and delivery windows in writing, hold backup contacts, order critical items early and approve equivalent substitutions with the client. Allow extra transport time and weather protection.",
+    risk_allergen:"Maintain a final dietary register, ingredient lists and allergen matrix. Prepare and label special meals separately and require a supervisor check before service.",
+    staff_shortage:"Redistribute non-critical kitchen-hand duties among the chef team, simplify the cleaning sequence, prioritise food safety and service-critical tasks, use service staff for safe non-food-contact duties, notify the event manager and document the adjustment. No employee should be overloaded or assigned duties outside competence.",
+    feedback_client:"Send a short client survey within 24 hours and arrange a debrief covering food, beverages, timing, service, presentation, value and any complaints.",
+    feedback_staff:"Hold a 10-minute post-event debrief and collect written comments on production, staffing, equipment, timing, safety, wastage and improvement actions.",
+    checklist:Array(checklistItems.length).fill(false)
+  };
+  Object.entries(common).forEach(([k,v])=>{if(e[k]===undefined)e[k]=v});
+}
+data.forEach(seedMissing);
+
+function renderNav(){
+  const nav=document.getElementById("eventNav"); nav.innerHTML="";
+  data.forEach((e,i)=>{
+    const b=document.createElement("button"); b.className="event-btn"+(i===current?" active":"");
+    b.innerHTML=`<b>Event ${i+1}: ${escapeHtml(e.client)}</b><small>${escapeHtml(e.name)} · ${e.guests} guests</small>`;
+    b.onclick=()=>{current=i;renderAll()}; nav.appendChild(b);
+  });
+}
+function renderAll(){
+  seedMissing(eventData()); renderNav(); bindFields(); renderMetrics(); renderChecklist(); renderTimeline(); renderReport();
+  document.getElementById("pageTitle").textContent=eventData().name;
+}
+function bindFields(){
+  document.querySelectorAll("[data-key]").forEach(el=>{
+    const key=el.dataset.key, e=eventData();
+    el.value=e[key]??"";
+    el.oninput=()=>{
+      e[key]=el.type==="number" ? Number(el.value) : el.value;
+      save(); renderMetrics(); renderNav(); if(document.getElementById("summaryPanel").classList.contains("active"))renderReport();
+    }
+  })
+}
+function renderMetrics(){
+  const e=eventData(), c=calc(e);
+  mGuests.textContent=(+e.guests||0).toLocaleString(); mBudget.textContent=money(e.budget); mTotal.textContent=money(c.total); mBalance.textContent=money(c.balance);
+  mBalance.className=c.balance>=0?"budget-ok":"budget-over";
+  foodTotal.textContent=money(c.food); bevTotal.textContent=money(c.bev); costTotal.textContent=money(c.total); costBalance.textContent=money(c.balance);
+  costBalance.className=c.balance>=0?"budget-ok":"budget-over";
+}
+function renderChecklist(){
+  const box=document.getElementById("opChecklist"); box.innerHTML="";
+  checklistItems.forEach((t,i)=>{
+    const d=document.createElement("label"); d.className="check";
+    d.innerHTML=`<input type="checkbox" ${eventData().checklist[i]?"checked":""}><span>${t}</span>`;
+    d.querySelector("input").onchange=(ev)=>{eventData().checklist[i]=ev.target.checked;save()};
+    box.appendChild(d);
+  })
+}
+function renderTimeline(){
+  const box=document.getElementById("timeline"); box.innerHTML="";
+  eventData().timeline.forEach((item,i)=>{
+    const d=document.createElement("div"); d.className="time-item";
+    d.innerHTML=`<b contenteditable="true">${escapeHtml(item[0])}</b><p contenteditable="true">${escapeHtml(item[1])}</p>`;
+    d.querySelector("b").oninput=e=>{eventData().timeline[i][0]=e.target.innerText;save()};
+    d.querySelector("p").oninput=e=>{eventData().timeline[i][1]=e.target.innerText;save()};
+    box.appendChild(d);
+  })
+}
+function addTimeline(){eventData().timeline.push(["New time","Describe the activity, owner and deadline."]);save();renderTimeline()}
+function resetCurrent(){
+  if(!confirm("Reset this event to the original sample?"))return;
+  data[current]=structuredClone(defaults[current]);seedMissing(data[current]);save();renderAll();
+}
+function downloadData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cateringhub-assignment-data.json";a.click();URL.revokeObjectURL(a.href);
+}
+function showSummary(){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel==="summaryPanel"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id==="summaryPanel"));renderReport()
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function paragraph(v){return escapeHtml(v).replace(/\n/g,"<br>")}
+function renderReport(){
+ const e=eventData(),c=calc(e);
+ const rows=e.timeline.map(x=>`<tr><td>${escapeHtml(x[0])}</td><td>${escapeHtml(x[1])}</td></tr>`).join("");
+ const checks=checklistItems.map((x,i)=>`<li>${e.checklist[i]?"☑":"☐"} ${escapeHtml(x)}</li>`).join("");
+ report.innerHTML=`
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+  <div><div class="eyebrow">CateringHub</div><h1 style="margin:0">${escapeHtml(e.name)}</h1><p>SITHKOP014 Unit Skills Assessment</p></div>
+  <div style="text-align:right"><b>Prepared for:</b> ${escapeHtml(e.client)}<br><b>Status:</b> ${escapeHtml(e.approval)}</div>
+ </div>
+ <h2>1. Catering Proposal</h2>
+ <table>
+  <tr><th>Date and time</th><td>${escapeHtml(e.date)} · ${escapeHtml(e.start)}–${escapeHtml(e.end)}</td><th>Guests</th><td>${e.guests}</td></tr>
+  <tr><th>Venue</th><td colspan="3">${escapeHtml(e.venue)}</td></tr>
+  <tr><th>Purpose</th><td colspan="3">${paragraph(e.purpose)}</td></tr>
+  <tr><th>Cuisine</th><td>${escapeHtml(e.cuisine)}</td><th>Dietary</th><td>${paragraph(e.dietary)}</td></tr>
+  <tr><th>Menu</th><td colspan="3">${paragraph(e.menu)}</td></tr>
+  <tr><th>Beverages</th><td colspan="3">${paragraph(e.beverages)}</td></tr>
+  <tr><th>Service</th><td colspan="3">${paragraph(e.service)}</td></tr>
+  <tr><th>Theme</th><td colspan="3">${paragraph(e.theme)}</td></tr>
+ </table>
+ <h3>Pricing</h3>
+ <table>
+  <tr><th>Food</th><td>${money(c.food)} (${money(e.food_pp)} per guest)</td><th>Beverages</th><td>${money(c.bev)} (${money(e.bev_pp)} per guest)</td></tr>
+  <tr><th>Staffing</th><td>${money(e.staff)}</td><th>Equipment</th><td>${money(e.equipment)}</td></tr>
+  <tr><th>Add-ons</th><td>${money(e.addons)}</td><th>Service / contingency</th><td>${money(e.service_fee)}</td></tr>
+  <tr><th>Budget</th><td>${money(e.budget)}</td><th>Estimated total</th><td><b>${money(c.total)}</b></td></tr>
+  <tr><th>Budget balance</th><td colspan="3"><b>${money(c.balance)}</b></td></tr>
+  <tr><th>Notes</th><td colspan="3">${paragraph(e.pricing_notes)}</td></tr>
+ </table>
+ <h2>2. Operational Plan</h2>
+ <h3>Introduction and scope</h3><p>${paragraph(e.op_intro)}</p>
+ <h3>Staffing</h3><p>${paragraph(e.staff_plan)}</p>
+ <table>
+  <tr><th>Production kitchen</th><td>${paragraph(e.production)}</td></tr>
+  <tr><th>Venue/service kitchen</th><td>${paragraph(e.venue_kitchen)}</td></tr>
+  <tr><th>Purchasing and suppliers</th><td>${paragraph(e.purchasing)}</td></tr>
+  <tr><th>Transport and access</th><td>${paragraph(e.transport)}</td></tr>
+  <tr><th>Storage</th><td>${paragraph(e.storage)}</td></tr>
+  <tr><th>Waste/environment</th><td>${paragraph(e.waste)}</td></tr>
+  <tr><th>Security and RSA</th><td>${paragraph(e.security)}</td></tr>
+  <tr><th>Monitoring</th><td>${paragraph(e.monitoring)}</td></tr>
+ </table>
+ <h3>Timeline and sequence</h3><table><tr><th style="width:24%">Time</th><th>Activity</th></tr>${rows}</table>
+ <h3>Food safety and risk management</h3>
+ <table>
+  <tr><th>Food safety</th><td>${paragraph(e.risk_food)}</td></tr>
+  <tr><th>Equipment/power</th><td>${paragraph(e.risk_equipment)}</td></tr>
+  <tr><th>Weather/suppliers</th><td>${paragraph(e.risk_supply)}</td></tr>
+  <tr><th>Allergens/preferences</th><td>${paragraph(e.risk_allergen)}</td></tr>
+ </table>
+ <h3>Scenario adjustment — kitchen hand absent</h3><p>${paragraph(e.staff_shortage)}</p>
+ <h3>Feedback</h3><p><b>Client:</b> ${paragraph(e.feedback_client)}</p><p><b>Staff:</b> ${paragraph(e.feedback_staff)}</p>
+ <h3>Completion checklist</h3><ul>${checks}</ul>
+ <p style="margin-top:35px"><b>Client approval/signature:</b> ______________________________ &nbsp;&nbsp; <b>Date:</b> ______________</p>
+ <p><b>Student:</b> ______________________________ &nbsp;&nbsp; <b>Supervisor:</b> ______________________________</p>`;
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(t.dataset.panel).classList.add("active");
+ if(t.dataset.panel==="summaryPanel")renderReport();
+});
+renderAll();
+</script>
+</body>
+</html>
